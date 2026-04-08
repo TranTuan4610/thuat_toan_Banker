@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Banker Algorithm Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'home/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="wrap">
+
+        <section class="hero">
+            <h1>Banker Algorithm UI</h1>
+            <p>
+                Interface for the Banker resource-allocation problem.
+                Enter Allocation, Max, and Available, then click Submit.
+            </p>
+        </section>
+
+        <section class="layout">
+
+            <!-- INPUT -->
+            <form id="banker-form" class="card" method="post">
+                {% csrf_token %}
+
+                <h2>Input Data</h2>
+
+                <div class="grid-2">
+                    <div>
+                        <label>Number of processes</label>
+                        <input id="process-count" type="number" min="1" max="10" value="3">
+                    </div>
+                    <div>
+                        <label>Number of resources</label>
+                        <input id="resource-count" type="number" min="1" max="8" value="3">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn-secondary" id="build-btn">Build Input Tables</button>
+                    <button type="submit" class="btn-primary">Submit</button>
+                </div>
+
+                <div class="matrix-wrap">
+
+                    <article class="matrix-card">
+                        <h3>Allocation</h3>
+                        <div id="allocation-container"></div>
+                    </article>
+
+                    <article class="matrix-card">
+                        <h3>Max</h3>
+                        <div id="max-container"></div>
+                    </article>
+
+                    <article class="matrix-card">
+                        <h3>Available</h3>
+                        <div id="available-container"></div>
+                    </article>
+
+                </div>
+            </form>
+
+            <!-- RESULT -->
+            <aside class="card result-card">
+
+                <div class="result-head">
+                    <h2>Result</h2>
+                    <span class="badge" id="status-badge">Waiting</span>
+                </div>
+
+                <div class="result-box">
+
+                    <p id="result-message">
+                        No result yet.
+                    </p>
+
+                    <div class="sequence-box">
+                        <p class="sequence-label">Safe sequence</p>
+                        <p id="sequence-text" class="sequence-empty">-</p>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <script src="{% static 'home/script.js' %}"></script>
+</body>
+</html>
